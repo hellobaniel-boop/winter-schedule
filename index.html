@@ -470,7 +470,7 @@ var PRESETS = {
     label: '유아용',
     chips: ['기상·세면','아침밥','책읽기','놀이시간','바깥놀이','점심밥','낮잠','간식','자유놀이','목욕','저녁밥','잠자리'],
     items: [
-      { name:'잠자리',     start:1290, end:1860, color:'#B4BCE4' },
+      { name:'잠자리',     start:1290, end:1890, color:'#B4BCE4' },
       { name:'기상·세면',  start:450,  end:480,  color:'#F6DE9F' },
       { name:'아침밥',     start:480,  end:510,  color:'#F3C39B' },
       { name:'책읽기',     start:510,  end:540,  color:'#A9D6BC' },
@@ -939,7 +939,7 @@ function renderList() {
     html += '<li class="item' + (open ? ' open' : '') + '" data-id="' + it.id + '">' +
       '<div class="item-row" data-act="toggle">' +
         '<span class="dot" style="background:' + it.color + '"></span>' +
-        '<span><span class="item-name">' + esc(it.name) + '</span><br>' +
+        '<span><span class="item-name">' + esc(it.name) + '</span>' +
         '<span class="item-time">' + fmtRange(it) + '</span></span>' +
         '<span class="item-dur">' + dur(it.end - it.start) + '</span>' +
         '<button class="item-del" data-act="del" type="button" aria-label="' + esc(it.name) + ' 삭제">' +
