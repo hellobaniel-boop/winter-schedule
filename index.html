@@ -737,8 +737,7 @@ function svgSlicePath(it, R, RIN) {
   return d;
 }
 function bestSplit(words, cap, size) {
-  var best = null, bestScore = Infinity, i, a, b, wa, wb, score;
-  for (i = 1; i < words.length; i++) {
+  var best = null, bestScore = Infinity, i, a, b, wa, wb, score;  for (i = 1; i < words.length; i++) {
     a = words.slice(0, i).join(' ');
     b = words.slice(i).join(' ');
     wa = textW(a, size); wb = textW(b, size);
@@ -775,6 +774,8 @@ function computeLabel(it, R, RIN, k) {
       acc += it.name[i];
     }
     if (acc.length < 2) return null;
+    acc = acc.replace(/[\s(\[\{·,\-]+$/, '');
+    if (acc.length < 1) return null;
     lines = [acc + '…']; size = s10;
   }
   var mid = ((it.start + it.end) / 2) * 0.25 - 90;
@@ -1229,7 +1230,7 @@ function buildExportCanvas(scale) {
   var rowH = 37, cols = 2;
   var rows = Math.max(1, Math.ceil(items.length / cols));
   var footerY = legendTop + rows * rowH + 26;
-  var H = footerY + 40;
+  var H = footerY + 80;
 
   var canvas = document.createElement('canvas');
   canvas.width = Math.round(W * scale);
