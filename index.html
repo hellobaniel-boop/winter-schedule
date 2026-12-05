@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>겨울방학 생활계획표 · @twoai_mom</title>
-<meta name="description" content="아이와 함께 만드는 겨울방학 24시간 동그라미 생활계획표. 활동과 시간을 넣으면 원형 시계로 바로 그려지고, 이미지·PDF 저장과 인쇄까지 무료로 쓸 수 있어요.">
+<title>투아이맘 동그리 생활계획표 · @twoai_mom</title>
+<meta name="description" content="아이와 함께 만드는 투아이맘 동그리 생활계획표. 활동과 시간을 넣으면 24시간 원형 시계로 바로 그려지고, 이미지·PDF 저장과 인쇄까지 무료로 쓸 수 있어요.">
 <meta name="theme-color" content="#FFFBF4">
 <meta name="apple-mobile-web-app-title" content="생활계획표">
 <meta name="application-name" content="생활계획표">
-<meta property="og:title" content="겨울방학 동그라미 생활계획표 · @twoai_mom">
-<meta property="og:description" content="활동 고르고, 시간 고르면 끝. 우리 아이 겨울방학 24시간 계획표를 무료로 만들어 보세요.">
+<meta property="og:title" content="투아이맘 동그리 생활계획표 · @twoai_mom">
+<meta property="og:description" content="활동 고르고, 시간 고르면 끝. 우리 아이 24시간 동그리 계획표를 무료로 만들어 보세요.">
 <script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message||'')+' @'+(e.lineno||''));});</script>
 <style>
 :root{
@@ -334,9 +334,9 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#" aria-label="@twoai_mom 겨울방학 생활계획표">
+  <a class="brand" href="#" aria-label="투아이맘 동그리 생활계획표">
     <span class="brand-mark">✿</span>
-    <span class="brand-txt">겨울방학 생활계획표<span>@twoai_mom</span></span>
+    <span class="brand-txt">투아이맘 동그리 생활계획표<span>@twoai_mom</span></span>
   </a>
   <span class="top-chip"><i></i>무료 나눔 · 저장은 이 기기에</span>
 </header>
@@ -346,7 +346,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   <section class="card editor" id="editor" aria-label="계획표 편집">
     <div class="ed-sec">
       <div class="ed-label">계획표 제목 <b>눌러서 바꾸기</b></div>
-      <input class="field" id="titleInput" maxlength="34" value="겨울방학 생활계획표" placeholder="예: 하율이의 겨울방학 생활계획표" aria-label="계획표 제목">
+      <input class="field" id="titleInput" maxlength="34" value="동그리 생활계획표" placeholder="예: 하율이의 동그리 생활계획표" aria-label="계획표 제목">
       <p class="hint">아이 이름을 넣으면 더 특별해져요. 원 가운데에 바로 보여요.</p>
     </div>
 
@@ -396,8 +396,8 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
     <article class="sheet" id="sheet">
       <div class="sheet-head">
         <div>
-          <p class="eyebrow">하루 24시간 · 동그라미 계획표</p>
-          <h1 id="sheetTitle">겨울방학 생활계획표</h1>
+          <p class="eyebrow">하루 24시간 · 동그리 계획표</p>
+          <h1 id="sheetTitle">동그리 생활계획표</h1>
           <div class="sheet-meta">
             <span class="pill" id="modeLabel">유아용</span>
             <span id="metaText">14가지 활동</span>
@@ -431,7 +431,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
       </div>
 
       <div class="sheet-foot">
-        <span>겨울방학 · 하루 24시간 계획표</span>
+        <span>동그리 생활계획표 · 하루 24시간</span>
         <span class="handle">@twoai_mom</span>
       </div>
     </article>
@@ -445,7 +445,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 <script>
 "use strict";
 /* =========================================================
-   @twoai_mom 겨울방학 동그라미 생활계획표
+   투아이맘 동그리 생활계획표
    single-file app · no dependencies
    ========================================================= */
 
@@ -556,7 +556,7 @@ function textW(str, size) {
 }
 
 /* ---------- state ---------- */
-var state = { title: '겨울방학 생활계획표', mode: 'baby', items: [], dirty: false };
+var state = { title: '동그리 생활계획표', mode: 'baby', items: [], dirty: false };
 var activeColor = PALETTE[0].hex;
 var openEditId = null;
 var saveTimer = null;
@@ -589,7 +589,10 @@ function load() {
     if (raw) {
       var p = JSON.parse(raw);
       if (p && Array.isArray(p.items)) {
-        state.title = (p.title || '겨울방학 생활계획표').slice(0, 34);
+        // 이전 기본 제목('겨울방학 생활계획표')만 새 이름으로 옮기고, 직접 고친 제목은 그대로 둔다
+        var savedTitle = (p.title || '동그리 생활계획표').slice(0, 34);
+        if (savedTitle === '겨울방학 생활계획표') savedTitle = '동그리 생활계획표';
+        state.title = savedTitle;
         state.mode = p.mode === 'elem' ? 'elem' : 'baby';
         state.items = cleanItems(p.items);
         state.dirty = true;
@@ -885,7 +888,7 @@ function fitCenterTitle(title, maxW, sizes) {
 
 /* ---------- render ---------- */
 function renderTitleOnly() {
-  var t = state.title || '겨울방학 생활계획표';
+  var t = state.title || '동그리 생활계획표';
   $('#sheetTitle').textContent = t;
   document.title = t + ' · @twoai_mom';
   $('#chartWrap').innerHTML = buildSvg();
@@ -1217,7 +1220,7 @@ function buildExportCanvas(scale) {
   var W = 540, padX = 52;
   var items = sortedItems();
   var probe = document.createElement('canvas').getContext('2d');
-  var titleText = state.title || '겨울방학 생활계획표';
+  var titleText = state.title || '동그리 생활계획표';
   var titleLines = wrapCanvas(probe, titleText, W - padX * 2, 37, 2);
   var titleLH = 45;
   var top = 42;
@@ -1268,7 +1271,7 @@ function buildExportCanvas(scale) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#A28F7E';
   ctx.font = '800 11.5px ' + FONT_STACK;
-  drawTracking(ctx, '겨울방학 · 하루 24시간', W / 2, yEyebrow + 8, 3.2);
+  drawTracking(ctx, '하루 24시간 · 동그리 계획표', W / 2, yEyebrow + 8, 3.2);
 
   ctx.fillStyle = '#3B3128';
   ctx.font = '800 37px ' + FONT_STACK;
@@ -1448,7 +1451,7 @@ function drawChartCanvas(ctx, cx, cy, R, items) {
 }
 
 function safeName(ext) {
-  var base = (state.title || '겨울방학 생활계획표').replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '-');
+  var base = (state.title || '동그리 생활계획표').replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '-');
   return (base || '생활계획표') + '.' + ext;
 }
 function downloadBlob(blob, filename) {
@@ -1549,7 +1552,7 @@ function exportPdf() {
 function bind() {
   $('#titleInput').addEventListener('input', function (e) {
     var v = e.target.value.slice(0, 34);
-    state.title = v || '겨울방학 생활계획표';
+    state.title = v || '동그리 생활계획표';
     state.dirty = true;
     renderTitleOnly();
     scheduleSave();
@@ -1664,7 +1667,7 @@ function init() {
   render();
   setAddTimes(state.items.length ? state.items[state.items.length - 1].end : 7 * 60);
   updateDurHint();
-  document.title = (state.title || '겨울방학 생활계획표') + ' · @twoai_mom';
+  document.title = (state.title || '동그리 생활계획표') + ' · @twoai_mom';
 }
 init();
 window.__api = { get state(){ return state; }, buildExportCanvas: buildExportCanvas, buildPdf: buildPdf, buildSvg: buildSvg };
