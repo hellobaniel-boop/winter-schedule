@@ -655,8 +655,27 @@ function hasOverlap(it, cuts, excludeId) {
   }
   return null;
 }
+function findConflicts(item, excludeId) {
+  var cuts = segsOf(item);
+  return state.items.filter(function (it) {
+    if (it.id === excludeId) return false;
+    var s = segsOf(it);
+    return s.some(function (a) {
+      return cuts.some(function (c) { return Math.min(a[1], c[1]) - Math.max(a[0], c[0]) > 0; });
+    });
+  });
+}
+function overlapsSegs(segs, cuts) {
+  for (var i = 0; i < segs.length; i++) {
+    for (var j = 0; j < cuts.length; j++) {
+      if (Math.min(segs[i][1], cuts[j][1]) - Math.max(segs[i][0], cuts[j][0]) > 0) return true;
+    }
+  }
+  return false;
+}
 function mergeWrap(pieces) {
   if (pieces.length > 1) {
+    pieces = pieces.slice().sort(function (a, b) { return a[0] - b[0]; });
     var last = pieces[pieces.length - 1], first = pieces[0];
     if (last[1] === DAY && first[0] === 0 && first[1] > 0) {
       var merged = [last[0], DAY + first[1]];
@@ -669,6 +688,7 @@ function carveOut(item) {
   var cuts = cutsOf(item), next = [];
   state.items.forEach(function (it) {
     var segs = segsOf(it);
+    if (!overlapsSegs(segs, cuts)) { next.push(it); return; }
     var pieces = subtractSegs(segs, cuts);
     if (!pieces.length) return;
     var rebuilt = mergeWrap(pieces);
@@ -1084,11 +1104,12 @@ function addActivity() {
   if (!v.name) { toast('활동 이름을 먼저 적어 주세요'); $('#newName').focus(); return; }
   if (v.end <= v.start) { toast('끝 시간을 시작보다 뒤로 골라 주세요'); return; }
   var item = { name: v.name, start: v.start, end: v.end, color: activeColor };
-  var conflict = hasOverlap(item, cutsOf(item), null);
-  if (conflict) {
+  var conflicts = findConflicts(item, null);
+  if (conflicts.length) {
     showModal({
       title: '겹치는 시간이 있어요',
-      body: '이미 <b>' + esc(conflict.name) + '</b>(' + fmtRange(conflict) + ')이(가) 그 시간에 들어 있어요.<br><br>겹치는 시간만 새 활동으로 바꿀까요?',
+      body: '이미 ' + conflicts.map(function (c) { return '<b>' + esc(c.name) + '</b>(' + fmtRange(c) + ')'; }).join(', ') +
+        '이(가) 그 시간에 들어 있어요.<br><br>겹치는 시간만 새 활동으로 바꿀까요?',
       actions: [
         { label: '취소', kind: 'ghost' },
         { label: '겹친 부분 바꾸기', kind: 'primary', onClick: function () { commitAdd(item); } }
@@ -1110,7 +1131,7 @@ function saveEdit(id) {
   var color = sel ? sel.getAttribute('data-color') : '#F2ADA2';
   var item = { name: name, start: s, end: e, color: color };
   var self = state.items.filter(function (x) { return x.id === id; })[0];
-  var conflict = hasOverlap(item, cutsOf(item), id);
+  var conflicts = findConflicts(item, id);
   function apply() {
     state.items = state.items.filter(function (x) { return x.id !== id; });
     carveOut(item);
@@ -1120,10 +1141,11 @@ function saveEdit(id) {
     render();
     toast('수정했어요');
   }
-  if (conflict && self) {
+  if (conflicts.length && self) {
     showModal({
       title: '겹치는 시간이 있어요',
-      body: '<b>' + esc(conflict.name) + '</b>(' + fmtRange(conflict) + ')과(와) 시간이 겹쳐요.<br><br>겹치는 부분을 이 활동으로 바꿀까요?',
+      body: conflicts.map(function (c) { return '<b>' + esc(c.name) + '</b>(' + fmtRange(c) + ')'; }).join(', ') +
+        '과(와) 시간이 겹쳐요.<br><br>겹치는 부분을 이 활동으로 바꿀까요?',
       actions: [
         { label: '취소', kind: 'ghost' },
         { label: '겹친 부분 바꾸기', kind: 'primary', onClick: apply }
