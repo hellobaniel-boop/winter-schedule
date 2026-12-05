@@ -60,7 +60,7 @@ h1,h2,h3,p,ul{margin:0}
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
 }
 .brand-txt{font-size:13.5px; font-weight:800; letter-spacing:.01em}
-.brand-txt span{font-weight:500; color:var(--ink-3); font-size:12.5px; margin-left:6px}
+.brand-txt span{font-weight:500; color:var(--ink-4); font-size:10.5px; margin-left:5px; letter-spacing:.03em; opacity:.8}
 .top-chip{
   display:inline-flex; align-items:center; gap:6px;
   font-size:11.5px; font-weight:600; color:var(--ink-2);
@@ -242,7 +242,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   display:flex; align-items:center; justify-content:space-between; gap:10px;
   font-size:10.5px; color:var(--ink-4); font-weight:600;
 }
-.sheet-foot .handle{letter-spacing:.08em; font-weight:800; color:#B39C86}
+.sheet-foot .handle{font-size:9.5px; font-weight:600; letter-spacing:.06em; color:rgba(150,132,116,.5)}
 
 .page-foot{
   max-width:1180px; margin:6px auto 0; padding:0 24px; text-align:center;
@@ -431,8 +431,8 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
       </div>
 
       <div class="sheet-foot">
-        <span class="handle">@twoai_mom</span>
         <span>겨울방학 · 하루 24시간 계획표</span>
+        <span class="handle">@twoai_mom</span>
       </div>
     </article>
     <p class="page-foot">만들면 <b>이 브라우저에 자동 저장</b>돼요 · 인쇄는 A4 한 장, 이미지는 갤러리에 저장돼요<br>made by <b>@twoai_mom</b> · 자유롭게 나눠 쓰세요</p>
@@ -841,7 +841,7 @@ function buildSvg() {
 
   var t = fitCenterTitle(state.title, 150, [14, 13, 12, 11, 10.5]);
   var linesH = t.lines.length * t.size * 1.3;
-  var total = linesH + 30;
+  var total = linesH + 18;
   var y0 = 200 - total / 2 + t.size * 0.94;
   out.push('<text text-anchor="middle" font-weight="800" fill="#3F352C">');
   t.lines.forEach(function (ln, idx) {
@@ -854,7 +854,6 @@ function buildSvg() {
   } else {
     out.push('<text x="200" y="' + yb.toFixed(1) + '" text-anchor="middle" font-size="8.6" fill="#DE7558" font-weight="700">활동을 추가해 보세요</text>');
   }
-  out.push('<text x="200" y="' + (yb + 13).toFixed(1) + '" text-anchor="middle" font-size="7.4" fill="#C4B09B" style="letter-spacing:.4px">@twoai_mom</text>');
   out.push('</svg>');
   return out.join('');
 }
@@ -1232,7 +1231,7 @@ function buildExportCanvas(scale) {
   var rowH = 37, cols = 2;
   var rows = Math.max(1, Math.ceil(items.length / cols));
   var footerY = legendTop + rows * rowH + 26;
-  var H = footerY + 80;
+  var H = footerY + 66;
 
   var canvas = document.createElement('canvas');
   canvas.width = Math.round(W * scale);
@@ -1316,13 +1315,14 @@ function buildExportCanvas(scale) {
   ctx.moveTo(padX, footerY);
   ctx.lineTo(W - padX, footerY);
   ctx.stroke();
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#6E5D4E';
-  ctx.font = '800 13px ' + FONT_STACK;
-  drawTracking(ctx, '@twoai_mom', W / 2, footerY + 22, 2.4);
+  ctx.textAlign = 'left';
   ctx.fillStyle = '#B7A390';
   ctx.font = '500 9.5px ' + FONT_STACK;
-  ctx.fillText('인스타그램 무료 나눔 · 자유롭게 사용하세요', W / 2, footerY + 36);
+  ctx.fillText('인스타그램 무료 나눔 · 자유롭게 사용하세요', padX, footerY + 22);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(150,132,116,.52)';
+  ctx.font = '600 9.5px ' + FONT_STACK;
+  ctx.fillText('@twoai_mom', W - padX, footerY + 22);
 
   return canvas;
 }
@@ -1429,7 +1429,7 @@ function drawChartCanvas(ctx, cx, cy, R, items) {
 
   var t = fitCenterTitle(state.title, 152, [14, 13, 12, 11, 10.5]);
   var linesH = t.lines.length * t.size * 1.3;
-  var total = linesH + 30;
+  var total = linesH + 18;
   var y0 = cy - total / 2 * k + t.size * 0.94 * k;
   ctx.textAlign = 'center';
   ctx.fillStyle = '#3F352C';
@@ -1445,9 +1445,6 @@ function drawChartCanvas(ctx, cx, cy, R, items) {
     ctx.font = '700 ' + (8.6 * k) + 'px ' + FONT_STACK;
     ctx.fillText('활동을 추가해 보세요', cx, yb);
   }
-  ctx.fillStyle = '#C4B09B';
-  ctx.font = '600 ' + (7.4 * k) + 'px ' + FONT_STACK;
-  drawTracking(ctx, '@twoai_mom', cx, yb + 13 * k, 0.4 * k);
 }
 
 function safeName(ext) {
