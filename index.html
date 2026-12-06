@@ -71,6 +71,48 @@ h1,h2,h3,p,ul{margin:0}
 }
 .top-chip i{width:6px; height:6px; border-radius:50%; background:#8FC29B; box-shadow:0 0 0 3px rgba(143,194,155,.18)}
 
+/* ---------- kid profile bar ---------- */
+.kidzone{max-width:1180px; margin:8px auto 0; padding:0 22px}
+.kidzone-in{
+  display:flex; align-items:center; gap:9px;
+  background:rgba(255,255,255,.74); border:1px solid var(--line-2);
+  border-radius:18px; padding:8px 10px; box-shadow:var(--shadow-sm);
+}
+.kidzone-label{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--ink-4); white-space:nowrap; padding-left:3px}
+.kidzone-label b{display:block; font-size:11px; letter-spacing:.02em; color:var(--ink-3); font-weight:700; margin-top:1px}
+.kidbar{display:flex; align-items:center; gap:6px; flex:1 1 auto; min-width:0; overflow-x:auto; padding:1px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.kidbar::-webkit-scrollbar{display:none}
+.kid{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:6px 11px 6px 6px;
+  border-radius:999px; background:#FFF9F0; border:1px solid var(--line);
+  font-size:12.5px; font-weight:700; color:var(--ink-2); white-space:nowrap;
+  transition:background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.kid:hover{background:#FDF1E1; border-color:rgba(203,106,82,.3)}
+.kid.on{background:#fff; border-color:rgba(203,106,82,.5); color:var(--coral-deep); box-shadow:0 3px 10px rgba(160,124,92,.13)}
+.kid-ava{
+  width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  background:#FBE7D6; color:#8A5A45; font-size:11px; font-weight:800; line-height:1;
+}
+.kid.on .kid-ava{background:linear-gradient(150deg,#F9DCCB,#F4C0AE); color:#8E5540}
+.kid small{font-size:9.5px; font-weight:800; color:var(--ink-4); letter-spacing:0}
+.kid.on small{color:rgba(203,106,82,.7)}
+.kid-add{border-style:dashed; background:transparent; color:var(--ink-3); padding:6px 11px 6px 9px}
+.kid-add .kid-plus{font-size:13px; font-weight:800; line-height:1; color:var(--coral); margin:0 1px 1px 0}
+.kid-add.full{opacity:.5; cursor:default}
+.kid-add.full .kid-plus{color:var(--ink-4)}
+.kidzone-tools{flex:0 0 auto; display:flex; gap:5px; padding-left:4px; border-left:1px dashed var(--line)}
+.kid-tool{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 10px; border-radius:10px;
+  font-size:11.5px; font-weight:700; color:var(--ink-3); background:#FBF1E3; border:1px solid transparent;
+  transition:background .14s, color .14s;
+}
+.kid-tool svg{width:13px; height:13px; flex:0 0 auto}
+.kid-tool:hover{background:#F7E7D3; color:var(--ink-2)}
+.kid-tool.danger{color:#C05B45 !important; background:#FCEDE7}
+.kid-tool.danger:hover{background:#F9E0D7}
+.kid-tool:disabled{opacity:.38; pointer-events:none}
+
 /* ---------- layout ---------- */
 .layout{
   max-width:1180px; margin:0 auto; padding:10px 22px 30px;
@@ -158,10 +200,15 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 .btn-ghost:hover{background:#FFF9F0}
 .btn-soft{background:#FBF1E3; color:var(--ink-2); border:1px solid transparent}
 .btn-soft:hover{background:#F7E7D3}
+.btn-reset{background:#FFF6F1; color:#C05B45; border:1px solid rgba(203,106,82,.3); box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-reset:hover{background:#FCE9E1; border-color:rgba(203,106,82,.48)}
+.btn-danger{background:linear-gradient(160deg,#E88E76,#D2664C); color:#fff; box-shadow:0 8px 20px rgba(203,106,82,.22), inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-danger:hover{box-shadow:0 10px 24px rgba(203,106,82,.3)}
+.resetsec{margin-top:20px; padding-top:18px; border-top:1px dashed var(--line)}
+.ed-foot{display:flex; gap:8px; margin-top:14px}
 .btn-full{width:100%}
 .add-note{font-size:11px; color:var(--ink-4); text-align:center; margin-top:9px}
 
-.ed-foot{display:flex; gap:8px; margin-top:14px}
 .ed-foot .btn{flex:1; font-size:12.5px; padding:10px 8px; font-weight:700}
 
 /* list */
@@ -212,6 +259,8 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 }
 .sheet-meta{display:flex; align-items:center; gap:7px; margin-top:9px; font-size:11.5px; color:var(--ink-3); font-weight:600}
 .sheet-meta .pill{background:#FBF1E2; color:#8A6C41; padding:3px 9px; border-radius:99px; font-size:10.5px; font-weight:800; letter-spacing:.02em}
+.sheet-meta .pill.kidpill{background:#FCE7DE; color:#B0604A}
+.sheet-meta .pill.kidpill[hidden]{display:none}
 .mini-btn{
   flex:0 0 auto; font-size:11px; font-weight:700; color:var(--ink-3);
   border:1px solid var(--line); background:#fff; padding:6px 10px; border-radius:99px;
@@ -276,6 +325,8 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 .modal-card h2{font-size:16.5px; font-weight:800; letter-spacing:-.02em; margin-bottom:8px}
 .modal-body{font-size:13px; color:var(--ink-2); line-height:1.65}
 .modal-body b{color:var(--ink); font-weight:700}
+.modal-input{margin-top:12px}
+.modal-input.invalid{border-color:rgba(203,106,82,.75); background:#FFF6F1; box-shadow:0 0 0 4px rgba(203,106,82,.10)}
 .modal-actions{display:flex; gap:8px; margin-top:18px}
 .modal-actions .btn{flex:1; padding:11px 10px; font-size:13.5px}
 
@@ -285,6 +336,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   .stage{order:-1; min-width:0}
   .editor{order:0; min-width:0}
   .topbar{padding:14px 16px 4px}
+  .kidzone{padding:0 14px}
   .brand-txt .handle{display:none}
   .sheet{padding:22px 18px 18px; border-radius:24px; max-width:none}
   .chart-wrap{max-width:360px}
@@ -298,6 +350,11 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 }
 @media (max-width:560px){
   .brand-txt .brand-pre{display:none}
+  .kidzone-in{gap:7px; padding:7px 8px; border-radius:15px}
+  .kid-tool span{display:none}
+  .kid-tool{padding:7px}
+  .kidzone-tools{padding-left:3px}
+  .kidzone-label{font-size:9.5px}
 }
 @media (max-width:420px){
   .legend{grid-template-columns:1fr}
@@ -311,7 +368,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   html,body{background:#fff !important; margin:0 !important; padding:0 !important; width:210mm !important}
   body{font-size:10pt}
   body::before{display:none}
-  .topbar,.editor,.actions,.cov,.mini-btn,#toast,#modal,.page-foot{display:none !important}
+  .topbar,.kidzone,.editor,.actions,.cov,.mini-btn,#toast,#modal,.page-foot{display:none !important}
   .layout,.stage{display:block !important; width:210mm !important; max-width:none !important; margin:0 !important; padding:0 !important; gap:0 !important}
   .sheet{
     display:block !important; width:186mm !important; max-width:186mm !important;
@@ -344,6 +401,23 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   </a>
   <span class="top-chip"><i></i>무료 나눔 · 저장은 이 기기에</span>
 </header>
+
+<div class="kidzone">
+  <div class="kidzone-in">
+    <span class="kidzone-label">우리 아이 <b id="kidCount">1/6</b></span>
+    <div class="kidbar" id="kidBar" role="tablist" aria-label="아이별 계획표 선택"></div>
+    <div class="kidzone-tools">
+      <button class="kid-tool" type="button" id="renameKidBtn" aria-label="아이 이름 바꾸기" title="아이 이름 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        <span>이름 바꾸기</span>
+      </button>
+      <button class="kid-tool danger" type="button" id="deleteKidBtn" aria-label="이 아이 삭제" title="이 아이 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2"/><path d="M6 7l1 13a1 1 0 001 1h8a1 1 0 001-1l1-13"/></svg>
+        <span>삭제</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <main class="layout">
   <!-- ================= EDITOR ================= -->
@@ -389,9 +463,15 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
       <ul class="list" id="list"></ul>
     </div>
 
-    <div class="ed-foot">
-      <button class="btn btn-soft" type="button" id="exampleBtn">예시 불러오기</button>
-      <button class="btn btn-soft" type="button" id="clearBtn">전체 지우기</button>
+    <div class="ed-sec resetsec">
+      <div class="ed-label">계획표 초기화 <b id="resetKidName">이 아이만</b></div>
+      <button class="btn btn-reset btn-full" type="button" id="resetBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 101.8-5.2"/><path d="M3 4v5h5"/></svg>
+        초기화
+      </button>
+      <p class="hint" id="resetHint">‘첫째’의 활동을 모두 지우고 빈 계획표로 돌려요. 제목과 아이 이름은 그대로 남아요.</p>
+      <button class="btn btn-soft btn-full" type="button" id="exampleBtn" style="margin-top:11px">예시 불러오기</button>
+      <p class="hint" id="exampleHint">지금 고른 모드(유아용·초등용)의 예시 활동으로 다시 채워요.</p>
     </div>
   </section>
 
@@ -403,6 +483,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
           <p class="eyebrow">하루 24시간 · 동그리 계획표</p>
           <h1 id="sheetTitle">동그리 생활계획표</h1>
           <div class="sheet-meta">
+            <span class="pill kidpill" id="kidPill" hidden></span>
             <span class="pill" id="modeLabel">유아용</span>
             <span id="metaText">14가지 활동</span>
           </div>
@@ -515,7 +596,11 @@ var PRESETS = {
 };
 
 var DAY = 1440;
-var LS_KEY = 'twoai_mom_schedule_v1';
+var LS_KEY = 'twoai_mom_schedule_v2';
+var LS_KEY_V1 = 'twoai_mom_schedule_v1';
+var MAX_KIDS = 6;
+var DEF_TITLE = '동그리 생활계획표';
+var KID_NAMES = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째'];
 var $ = function (s, r) { return (r || document).querySelector(s); };
 
 /* ---------- helpers ---------- */
@@ -560,7 +645,7 @@ function textW(str, size) {
 }
 
 /* ---------- state ---------- */
-var state = { title: '동그리 생활계획표', mode: 'baby', items: [], dirty: false };
+var state = { title: DEF_TITLE, mode: 'baby', items: [], dirty: false, activeId: null, kids: [] };
 var activeColor = PALETTE[0].hex;
 var openEditId = null;
 var saveTimer = null;
@@ -573,6 +658,7 @@ function presetItems(mode) {
 }
 function cleanItems(arr) {
   var out = [], i, v;
+  if (!Array.isArray(arr)) return out;
   for (i = 0; i < arr.length; i++) {
     v = arr[i];
     if (!v || typeof v.name !== 'string' || !v.name.trim()) continue;
@@ -582,40 +668,200 @@ function cleanItems(arr) {
     if (e <= s) e += DAY;
     if (e - s > DAY) e = s + DAY;
     if (e - s < 1) continue;
-    out.push({ id: v.id || uid(), name: v.name.slice(0, 18), start: s, end: e, color: /^#[0-9a-fA-F]{6}$/.test(v.color || '') ? v.color : PALETTE[0].hex });
+    out.push({ id: (typeof v.id === 'string' && v.id) ? v.id : uid(), name: v.name.slice(0, 18), start: s, end: e, color: /^#[0-9a-fA-F]{6}$/.test(v.color || '') ? v.color : PALETTE[0].hex });
   }
   return out;
 }
+
+/* ---------- kids (아이별 슬롯) ---------- */
+function activeKid() {
+  for (var i = 0; i < state.kids.length; i++) if (state.kids[i].id === state.activeId) return state.kids[i];
+  return state.kids[0] || null;
+}
+function kidTitle(t) {
+  var v = String(t == null ? '' : t).slice(0, 34).trim();
+  if (!v) v = DEF_TITLE;
+  // 예전 기본 제목만 새 이름으로 옮기고, 직접 고친 제목은 그대로 둔다
+  if (v === '겨울방학 생활계획표') v = DEF_TITLE;
+  return v;
+}
+function normKid(k, fallbackName) {
+  var name = (k && typeof k.name === 'string' && k.name.trim()) ? k.name.trim() : fallbackName;
+  return {
+    id: (k && typeof k.id === 'string' && k.id) ? k.id : uid(),
+    name: name.slice(0, 10),
+    title: kidTitle(k && k.title),
+    mode: (k && k.mode === 'elem') ? 'elem' : 'baby',
+    items: cleanItems(k && k.items)
+  };
+}
+/* 화면이 쓰는 state.title / mode / items를 현재 아이 슬롯에 반영 */
+function commitKid() {
+  var k = activeKid();
+  if (!k) return;
+  k.title = state.title;
+  k.mode = state.mode;
+  k.items = state.items;
+}
+function hydrate(k) {
+  state.activeId = k.id;
+  state.title = k.title || DEF_TITLE;
+  state.mode = k.mode === 'elem' ? 'elem' : 'baby';
+  state.items = k.items;
+  state.dirty = state.items.length > 0;
+  openEditId = null;
+  var ti = $('#titleInput');
+  if (ti) ti.value = state.title;
+  activeColor = nextFreeColor();
+}
+function newKid(name) {
+  return { id: uid(), name: name, title: DEF_TITLE, mode: state.mode === 'elem' ? 'elem' : 'baby', items: [] };
+}
 function load() {
-  var loaded = false;
+  var kids = null, activeId = null, fresh = false;
+
+  // 1) 아이별 데이터(v2)
   try {
-    var raw = localStorage.getItem(LS_KEY);
-    if (raw) {
-      var p = JSON.parse(raw);
-      if (p && Array.isArray(p.items)) {
-        // 이전 기본 제목('겨울방학 생활계획표')만 새 이름으로 옮기고, 직접 고친 제목은 그대로 둔다
-        var savedTitle = (p.title || '동그리 생활계획표').slice(0, 34);
-        if (savedTitle === '겨울방학 생활계획표') savedTitle = '동그리 생활계획표';
-        state.title = savedTitle;
-        state.mode = p.mode === 'elem' ? 'elem' : 'baby';
-        state.items = cleanItems(p.items);
-        state.dirty = true;
-        loaded = true;
+    var raw2 = localStorage.getItem(LS_KEY);
+    if (raw2) {
+      var p = JSON.parse(raw2);
+      if (p && Array.isArray(p.kids) && p.kids.length) {
+        kids = p.kids.slice(0, MAX_KIDS).map(function (k, i) { return normKid(k, KID_NAMES[i] || ('아이' + (i + 1))); });
+        activeId = p.activeId;
       }
     }
-  } catch (e) { loaded = false; }
-  if (!loaded) {
-    state.mode = 'baby';
-    state.items = presetItems('baby');
-    state.dirty = false;
+  } catch (e) { kids = null; }
+
+  // 2) 예전(v1) 계획표를 첫 번째 아이 슬롯으로 안전하게 옮기기
+  if (!kids) {
+    try {
+      var raw = localStorage.getItem(LS_KEY_V1);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && Array.isArray(o.items)) {
+          kids = [{ id: uid(), name: KID_NAMES[0], title: kidTitle(o.title), mode: o.mode === 'elem' ? 'elem' : 'baby', items: cleanItems(o.items) }];
+        }
+      }
+    } catch (e) { kids = null; }
   }
+
+  // 3) 처음 쓰는 경우
+  if (!kids) {
+    kids = [{ id: uid(), name: KID_NAMES[0], title: DEF_TITLE, mode: 'baby', items: presetItems('baby') }];
+    fresh = true;
+  }
+
+  state.kids = kids;
+  var target = kids[0];
+  for (var i = 0; i < kids.length; i++) if (kids[i].id === activeId) { target = kids[i]; break; }
+  hydrate(target);
+  if (fresh) state.dirty = false;
 }
 function save() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify({ title: state.title, mode: state.mode, items: state.items })); } catch (e) {}
+  commitKid();
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({ v: 2, activeId: state.activeId, kids: state.kids }));
+  } catch (e) {}
 }
 function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(save, 350);
+}
+
+/* ---------- kid actions ---------- */
+function switchKid(id) {
+  if (id === state.activeId) return;
+  var k = null;
+  for (var i = 0; i < state.kids.length; i++) if (state.kids[i].id === id) k = state.kids[i];
+  if (!k) return;
+  commitKid();
+  hydrate(k);
+  render();
+  setAddTimes(state.items.length ? state.items[state.items.length - 1].end : 7 * 60);
+  updateDurHint();
+}
+function addKid() {
+  if (state.kids.length >= MAX_KIDS) { toast('아이는 ' + MAX_KIDS + '명까지 만들 수 있어요'); return; }
+  commitKid();
+  var used = state.kids.map(function (k) { return k.name; });
+  var name = null, i;
+  for (i = 0; i < KID_NAMES.length; i++) if (used.indexOf(KID_NAMES[i]) === -1) { name = KID_NAMES[i]; break; }
+  if (!name) name = '아이' + (state.kids.length + 1);
+  var k = newKid(name);
+  state.kids.push(k);
+  hydrate(k);
+  render();
+  setAddTimes(7 * 60);
+  updateDurHint();
+  toast('"' + name + '" 계획표를 새로 열었어요. 이름을 바꿔 보세요');
+  setTimeout(openRename, 240);
+}
+function openRename() {
+  var k = activeKid();
+  if (!k) return;
+  showModal({
+    title: '아이 이름 바꾸기',
+    body: '탭과 저장 파일 이름에 쓰이는 이름이에요. 계획표 제목은 위 ‘계획표 제목’에서 따로 바꿀 수 있어요.',
+    input: { value: k.name, maxlength: 10, placeholder: '예: 첫째, 하율, 둘째' },
+    actions: [
+      { label: '취소', kind: 'ghost' },
+      { label: '저장', kind: 'primary', onClick: function (val) {
+          var v = String(val || '').trim().slice(0, 10);
+          if (!v) return;
+          k.name = v;
+          save();
+          render();
+          toast('"' + v + '"(으)로 이름을 바꿨어요');
+        } }
+    ]
+  });
+}
+function deleteKid() {
+  if (state.kids.length <= 1) { toast('아이는 최소 1명 있어야 해요'); return; }
+  var k = activeKid();
+  if (!k) return;
+  showModal({
+    title: '"' + k.name + '" 계획표를 지울까요?',
+    body: '<b>' + esc(k.name) + '</b>의 활동 ' + state.items.length + '가지가 함께 사라져요.<br>되돌릴 수 없어요.',
+    actions: [
+      { label: '취소', kind: 'ghost' },
+      { label: '지우기', kind: 'danger', onClick: function () {
+          var idx = 0, i;
+          for (i = 0; i < state.kids.length; i++) if (state.kids[i].id === k.id) idx = i;
+          state.kids = state.kids.filter(function (x) { return x.id !== k.id; });
+          hydrate(state.kids[Math.max(0, idx - 1)] || state.kids[0]);
+          render();
+          setAddTimes(state.items.length ? state.items[state.items.length - 1].end : 7 * 60);
+          updateDurHint();
+          toast('"' + k.name + '" 계획표를 지웠어요');
+        } }
+    ]
+  });
+}
+function resetKid() {
+  var k = activeKid();
+  if (!k) return;
+  if (!state.items.length) { toast('이미 빈 계획표예요'); return; }
+  var snapshot = state.items.slice();
+  showModal({
+    title: '초기화할까요?',
+    body: '<b>' + esc(k.name) + '</b>의 활동 ' + state.items.length + '가지를 모두 지워요.<br>제목과 아이 이름은 그대로 남아요.',
+    actions: [
+      { label: '취소', kind: 'ghost' },
+      { label: '초기화', kind: 'danger', onClick: function () {
+          state.items = [];
+          state.dirty = false;
+          openEditId = null;
+          render();
+          setAddTimes(7 * 60);
+          updateDurHint();
+          toast('"' + k.name + '" 계획표를 초기화했어요', {
+            label: '되돌리기',
+            onClick: function () { state.items = snapshot; state.dirty = true; render(); toast('되돌렸어요'); }
+          });
+        } }
+    ]
+  });
 }
 
 /* ---------- geometry ---------- */
@@ -903,12 +1149,18 @@ function render() {
   $('#modeLabel').textContent = PRESETS[state.mode].label;
   $('#metaText').textContent = state.items.length + '가지 활동';
   $('#countLabel').textContent = state.items.length + '개';
+  var kp = $('#kidPill'), k = activeKid();
+  if (kp) {
+    if (k && state.kids.length > 1) { kp.textContent = k.name; kp.hidden = false; }
+    else { kp.hidden = true; kp.textContent = ''; }
+  }
   renderLegend();
   renderList();
   renderCoverage();
   renderModeTabs();
   renderPalette();
   renderChips();
+  renderKids();
   save();
 }
 function renderCoverage() {
@@ -1011,6 +1263,34 @@ function renderPalette() {
       '" aria-label="' + c.name + '" style="background:' + c.hex + '"></button>';
   }).join('');
 }
+function renderKids() {
+  var bar = $('#kidBar');
+  if (!bar) return;
+  var k = activeKid();
+  var html = state.kids.map(function (kid) {
+    var on = kid.id === state.activeId;
+    var cnt = on ? state.items.length : (kid.items ? kid.items.length : 0);
+    var nm = kid.name || '아이';
+    return '<button class="kid' + (on ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') +
+      '" data-kid="' + esc(kid.id) + '" title="' + esc(nm) + ' 계획표">' +
+      '<span class="kid-ava">' + esc(nm.charAt(0)) + '</span>' +
+      '<span class="kid-nm">' + esc(nm) + '</span>' +
+      '<small>' + cnt + '</small></button>';
+  }).join('');
+  var full = state.kids.length >= MAX_KIDS;
+  html += '<button class="kid kid-add' + (full ? ' full' : '') + '" type="button" id="addKidBtn"' +
+    (full ? ' aria-disabled="true"' : '') + ' title="' + (full ? '아이는 최대 ' + MAX_KIDS + '명까지' : '아이 추가') + '">' +
+    '<span class="kid-plus">' + (full ? '✓' : '+') + '</span>' +
+    '<span class="kid-nmA">' + (full ? MAX_KIDS + '명 가득' : '아이 추가') + '</span></button>';
+  bar.innerHTML = html;
+  $('#kidCount').textContent = state.kids.length + '/' + MAX_KIDS;
+  $('#deleteKidBtn').disabled = state.kids.length <= 1;
+  $('#renameKidBtn').disabled = !k;
+  var nm2 = k ? k.name : '이 아이';
+  $('#resetKidName').textContent = nm2 + '만';
+  $('#resetHint').innerHTML = '‘' + esc(nm2) + '’의 활동을 모두 지우고 빈 계획표로 돌려요. 제목과 아이 이름은 그대로 남아요.';
+  $('#exampleHint').innerHTML = '‘' + esc(nm2) + '’를 지금 고른 모드(' + PRESETS[state.mode].label + ')의 예시 활동으로 다시 채워요.';
+}
 function wireSliceClicks() {
   Array.prototype.forEach.call(document.querySelectorAll('#chartWrap .slice'), function (p) {
     p.addEventListener('click', function () { focusItem(p.getAttribute('data-id')); });
@@ -1047,19 +1327,40 @@ function toast(msg, action) {
 function hideToast() { $('#toast').classList.remove('show'); }
 function showModal(opt) {
   var wrap = $('#modal');
+  var inputHtml = opt.input ? ('<input class="field modal-input" id="modalInput" maxlength="' + (opt.input.maxlength || 20) +
+    '" value="' + esc(opt.input.value || '') + '" placeholder="' + esc(opt.input.placeholder || '') +
+    '" aria-label="' + esc(opt.title) + '">') : '';
   wrap.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-label="' + esc(opt.title) + '">' +
-    '<h2>' + esc(opt.title) + '</h2><div class="modal-body">' + opt.body + '</div><div class="modal-actions"></div></div>';
+    '<h2>' + esc(opt.title) + '</h2><div class="modal-body">' + opt.body + '</div>' + inputHtml + '<div class="modal-actions"></div></div>';
   var acts = wrap.querySelector('.modal-actions');
+  var inputEl = wrap.querySelector('#modalInput');
+  function fire(a) {
+    var val = inputEl ? inputEl.value : null;
+    if (inputEl && a.kind === 'primary' && !String(val || '').trim()) {
+      inputEl.classList.add('invalid');
+      inputEl.focus();
+      return;
+    }
+    hideModal();
+    if (a.onClick) a.onClick(val);
+  }
   opt.actions.forEach(function (a) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'btn ' + (a.kind === 'primary' ? 'btn-primary' : 'btn-ghost');
+    b.className = 'btn ' + (a.kind === 'primary' ? 'btn-primary' : (a.kind === 'danger' ? 'btn-danger' : 'btn-ghost'));
     b.textContent = a.label;
-    b.addEventListener('click', function () { hideModal(); if (a.onClick) a.onClick(); });
+    b.addEventListener('click', function () { fire(a); });
     acts.appendChild(b);
   });
+  if (inputEl) {
+    inputEl.addEventListener('input', function () { inputEl.classList.remove('invalid'); });
+    inputEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); fire(opt.actions[opt.actions.length - 1]); }
+    });
+  }
   wrap.classList.add('open');
   document.body.style.overflow = 'hidden';
+  if (inputEl) setTimeout(function () { inputEl.focus(); inputEl.select(); }, 60);
 }
 function hideModal() {
   $('#modal').classList.remove('open');
@@ -1284,7 +1585,9 @@ function buildExportCanvas(scale) {
   });
   ctx.fillStyle = '#9E8B79';
   ctx.font = '600 13px ' + FONT_STACK;
-  ctx.fillText((PRESETS[state.mode].label) + ' · ' + items.length + '가지 활동 · 24시간', W / 2, ySub + 14);
+  var kd = activeKid();
+  var subTxt = ((state.kids.length > 1 && kd) ? kd.name + ' · ' : '') + PRESETS[state.mode].label + ' · ' + items.length + '가지 활동 · 24시간';
+  ctx.fillText(subTxt, W / 2, ySub + 14);
 
   drawChartCanvas(ctx, W / 2, cy, R, items);
 
@@ -1455,7 +1758,10 @@ function drawChartCanvas(ctx, cx, cy, R, items) {
 }
 
 function safeName(ext) {
-  var base = (state.title || '동그리 생활계획표').replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '-');
+  var k = activeKid();
+  var base = String(state.title || DEF_TITLE).trim();
+  if (k && k.name && base.indexOf(k.name) === -1) base = k.name + ' ' + base;
+  base = base.replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '-');
   return (base || '생활계획표') + '.' + ext;
 }
 function downloadBlob(blob, filename) {
@@ -1628,29 +1934,29 @@ function bind() {
   });
 
   $('#exampleBtn').addEventListener('click', function () {
+    var k = activeKid();
+    var nm = k ? k.name : '이 아이';
     if (!state.items.length) { loadPreset(state.mode); toast('예시를 채웠어요'); return; }
     showModal({
       title: '예시로 다시 채울까요?',
-      body: '지금 만든 <b>' + state.items.length + '가지 활동</b>이 사라지고 ' + PRESETS[state.mode].label + ' 예시가 들어가요.',
+      body: '<b>' + esc(nm) + '</b>의 지금 활동 <b>' + state.items.length + '가지</b>가 사라지고 ' +
+        PRESETS[state.mode].label + ' 예시가 들어가요.',
       actions: [
         { label: '취소', kind: 'ghost' },
         { label: '예시 불러오기', kind: 'primary', onClick: function () { loadPreset(state.mode); toast('예시를 채웠어요'); } }
       ]
     });
   });
-  $('#clearBtn').addEventListener('click', function () {
-    if (!state.items.length) { toast('이미 비어 있어요'); return; }
-    showModal({
-      title: '전체 지울까요?',
-      body: '지금 만든 계획표가 모두 사라져요. 제목은 그대로 남아요.',
-      actions: [
-        { label: '취소', kind: 'ghost' },
-        { label: '전체 지우기', kind: 'primary', onClick: function () {
-          state.items = []; state.dirty = true; openEditId = null; render(); toast('비웠어요');
-        } }
-      ]
-    });
+  $('#resetBtn').addEventListener('click', resetKid);
+
+  $('#kidBar').addEventListener('click', function (e) {
+    var add = e.target.closest('#addKidBtn');
+    if (add) { addKid(); return; }
+    var t = e.target.closest('.kid[data-kid]');
+    if (t) switchKid(t.getAttribute('data-kid'));
   });
+  $('#renameKidBtn').addEventListener('click', openRename);
+  $('#deleteKidBtn').addEventListener('click', deleteKid);
 
   $('#pngBtn').addEventListener('click', exportPng);
   $('#pdfBtn').addEventListener('click', exportPdf);
@@ -1674,7 +1980,12 @@ function init() {
   document.title = (state.title || '동그리 생활계획표') + ' · @twoai_mom';
 }
 init();
-window.__api = { get state(){ return state; }, buildExportCanvas: buildExportCanvas, buildPdf: buildPdf, buildSvg: buildSvg };
+window.__api = {
+  get state() { return state; },
+  buildExportCanvas: buildExportCanvas, buildPdf: buildPdf, buildSvg: buildSvg,
+  switchKid: switchKid, addKid: addKid, resetKid: resetKid, deleteKid: deleteKid, openRename: openRename,
+  activeKid: activeKid, save: save, safeName: safeName, MAX_KIDS: MAX_KIDS
+};
 </script>
 </body>
 </html>
