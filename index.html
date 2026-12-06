@@ -83,21 +83,21 @@ h1,h2,h3,p,ul{margin:0}
 .kidbar{display:flex; align-items:center; gap:6px; flex:1 1 auto; min-width:0; overflow-x:auto; padding:1px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
 .kidbar::-webkit-scrollbar{display:none}
 .kid{
-  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:6px 11px 6px 6px;
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:7px 11px 7px 9px;
   border-radius:999px; background:#FFF9F0; border:1px solid var(--line);
   font-size:12.5px; font-weight:700; color:var(--ink-2); white-space:nowrap;
   transition:background .15s, border-color .15s, color .15s, box-shadow .15s;
 }
 .kid:hover{background:#FDF1E1; border-color:rgba(203,106,82,.3)}
 .kid.on{background:#fff; border-color:rgba(203,106,82,.5); color:var(--coral-deep); box-shadow:0 3px 10px rgba(160,124,92,.13)}
-.kid-ava{
-  width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
-  background:#FBE7D6; color:#8A5A45; font-size:11px; font-weight:800; line-height:1;
+.kid-dot{
+  width:9px; height:9px; border-radius:50%; flex:0 0 auto;
+  box-shadow:0 0 0 2px rgba(255,255,255,.85), 0 0 0 2.6px rgba(74,58,44,.06);
 }
-.kid.on .kid-ava{background:linear-gradient(150deg,#F9DCCB,#F4C0AE); color:#8E5540}
+.kid.on .kid-dot{box-shadow:0 0 0 2px #fff, 0 0 0 3px rgba(203,106,82,.35)}
 .kid small{font-size:9.5px; font-weight:800; color:var(--ink-4); letter-spacing:0}
 .kid.on small{color:rgba(203,106,82,.7)}
-.kid-add{border-style:dashed; background:transparent; color:var(--ink-3); padding:6px 11px 6px 9px}
+.kid-add{border-style:dashed; background:transparent; color:var(--ink-3); padding:7px 11px 7px 9px}
 .kid-add .kid-plus{font-size:13px; font-weight:800; line-height:1; color:var(--coral); margin:0 1px 1px 0}
 .kid-add.full{opacity:.5; cursor:default}
 .kid-add.full .kid-plus{color:var(--ink-4)}
@@ -1267,13 +1267,14 @@ function renderKids() {
   var bar = $('#kidBar');
   if (!bar) return;
   var k = activeKid();
-  var html = state.kids.map(function (kid) {
+  var html = state.kids.map(function (kid, ki) {
     var on = kid.id === state.activeId;
     var cnt = on ? state.items.length : (kid.items ? kid.items.length : 0);
     var nm = kid.name || '아이';
+    var dot = PALETTE[ki % PALETTE.length].hex;
     return '<button class="kid' + (on ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') +
       '" data-kid="' + esc(kid.id) + '" title="' + esc(nm) + ' 계획표">' +
-      '<span class="kid-ava">' + esc(nm.charAt(0)) + '</span>' +
+      '<span class="kid-dot" style="background:' + dot + '"></span>' +
       '<span class="kid-nm">' + esc(nm) + '</span>' +
       '<small>' + cnt + '</small></button>';
   }).join('');
