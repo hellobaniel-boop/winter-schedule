@@ -79,6 +79,7 @@ h1,h2,h3,p,ul{margin:0}
   border-radius:18px; padding:8px 10px; box-shadow:var(--shadow-sm);
 }
 .kidzone-label{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--ink-4); white-space:nowrap; padding-left:3px}
+.kidzone-label .kzl-t{display:block}
 .kidzone-label b{display:block; font-size:11px; letter-spacing:.02em; color:var(--ink-3); font-weight:700; margin-top:1px}
 .kidbar{display:flex; align-items:center; gap:6px; flex:1 1 auto; min-width:0; overflow-x:auto; padding:1px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
 .kidbar::-webkit-scrollbar{display:none}
@@ -355,6 +356,9 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   .kid-tool{padding:7px}
   .kidzone-tools{padding-left:3px}
   .kidzone-label{font-size:9.5px}
+  .kidzone-label .kzl-t{display:none}
+  .kidzone-label b{margin-top:0; text-align:center}
+  .kid{padding:6px 10px 6px 8px; font-size:12px; gap:6px}
 }
 @media (max-width:420px){
   .legend{grid-template-columns:1fr}
@@ -404,7 +408,7 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
 
 <div class="kidzone">
   <div class="kidzone-in">
-    <span class="kidzone-label">우리 아이 <b id="kidCount">1/6</b></span>
+    <span class="kidzone-label"><span class="kzl-t">우리 아이</span><b id="kidCount">1/6</b></span>
     <div class="kidbar" id="kidBar" role="tablist" aria-label="아이별 계획표 선택"></div>
     <div class="kidzone-tools">
       <button class="kid-tool" type="button" id="renameKidBtn" aria-label="아이 이름 바꾸기" title="아이 이름 바꾸기">
