@@ -811,7 +811,7 @@ function openRename() {
           k.name = v;
           save();
           render();
-          toast('"' + v + '"(으)로 이름을 바꿨어요');
+          toast('"' + v + '" 이름으로 저장했어요');
         } }
     ]
   });
@@ -858,7 +858,7 @@ function resetKid() {
           toast('"' + k.name + '" 계획표를 초기화했어요', {
             label: '되돌리기',
             onClick: function () { state.items = snapshot; state.dirty = true; render(); toast('되돌렸어요'); }
-          });
+          }, 9000);
         } }
     ]
   });
@@ -1288,8 +1288,8 @@ function renderKids() {
   $('#renameKidBtn').disabled = !k;
   var nm2 = k ? k.name : '이 아이';
   $('#resetKidName').textContent = nm2 + '만';
-  $('#resetHint').innerHTML = '‘' + esc(nm2) + '’의 활동을 모두 지우고 빈 계획표로 돌려요. 제목과 아이 이름은 그대로 남아요.';
-  $('#exampleHint').innerHTML = '‘' + esc(nm2) + '’를 지금 고른 모드(' + PRESETS[state.mode].label + ')의 예시 활동으로 다시 채워요.';
+  $('#resetHint').innerHTML = '‘' + esc(nm2) + '’ 계획표의 활동을 모두 지우고 빈 계획표로 돌려요. 제목과 아이 이름은 그대로 남아요.';
+  $('#exampleHint').innerHTML = '‘' + esc(nm2) + '’ 계획표를 지금 고른 모드(' + PRESETS[state.mode].label + ')의 예시 활동으로 다시 채워요.';
 }
 function wireSliceClicks() {
   Array.prototype.forEach.call(document.querySelectorAll('#chartWrap .slice'), function (p) {
@@ -1310,7 +1310,7 @@ function focusItem(id) {
 }
 
 /* ---------- toast / modal ---------- */
-function toast(msg, action) {
+function toast(msg, action, hold) {
   var el = $('#toast');
   el.innerHTML = '<span>' + esc(msg) + '</span>';
   if (action) {
@@ -1322,7 +1322,7 @@ function toast(msg, action) {
   }
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, action ? 5200 : 3000);
+  toastTimer = setTimeout(hideToast, action ? (hold || 5200) : 3000);
 }
 function hideToast() { $('#toast').classList.remove('show'); }
 function showModal(opt) {
