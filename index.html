@@ -99,6 +99,7 @@ h1,h2,h3,p,ul{margin:0}
 .kid small{font-size:9.5px; font-weight:800; color:var(--ink-4); letter-spacing:0}
 .kid.on small{color:rgba(203,106,82,.7)}
 .kid-add{border-style:dashed; background:transparent; color:var(--ink-3); padding:7px 11px 7px 9px}
+.kid-add .kid-nmS{display:none}
 .kid-add .kid-plus{font-size:13px; font-weight:800; line-height:1; color:var(--coral); margin:0 1px 1px 0}
 .kid-add.full{opacity:.5; cursor:default}
 .kid-add.full .kid-plus{color:var(--ink-4)}
@@ -359,6 +360,9 @@ select.field{appearance:none; cursor:pointer; padding-right:26px; background-ima
   .kidzone-label .kzl-t{display:none}
   .kidzone-label b{margin-top:0; text-align:center}
   .kid{padding:6px 10px 6px 8px; font-size:12px; gap:6px}
+  .kid-add{padding:6px 10px 6px 8px}
+  .kid-add .kid-nmA{display:none}
+  .kid-add .kid-nmS{display:inline}
 }
 @media (max-width:420px){
   .legend{grid-template-columns:1fr}
@@ -1283,10 +1287,11 @@ function renderKids() {
       '<small>' + cnt + '</small></button>';
   }).join('');
   var full = state.kids.length >= MAX_KIDS;
-  html += '<button class="kid kid-add' + (full ? ' full' : '') + '" type="button" id="addKidBtn"' +
+  html += '<button class="kid kid-add' + (full ? ' full' : '') + '" type="button" id="addKidBtn" aria-label="아이 추가"' +
     (full ? ' aria-disabled="true"' : '') + ' title="' + (full ? '아이는 최대 ' + MAX_KIDS + '명까지' : '아이 추가') + '">' +
     '<span class="kid-plus">' + (full ? '✓' : '+') + '</span>' +
-    '<span class="kid-nmA">' + (full ? MAX_KIDS + '명 가득' : '아이 추가') + '</span></button>';
+    '<span class="kid-nmA">' + (full ? MAX_KIDS + '명 가득' : '아이 추가') + '</span>' +
+    '<span class="kid-nmS">' + (full ? '가득' : '추가') + '</span></button>';
   bar.innerHTML = html;
   $('#kidCount').textContent = state.kids.length + '/' + MAX_KIDS;
   $('#deleteKidBtn').disabled = state.kids.length <= 1;
