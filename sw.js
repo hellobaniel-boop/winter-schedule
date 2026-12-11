@@ -4,7 +4,7 @@
    - 페이지 이동(navigate)은 네트워크 우선 → 항상 최신 화면, 오프라인일 때만 캐시로 대체
    - 그 밖의 파일은 캐시 우선 → 빠르게 뜸
 */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'donggeuri-' + VERSION;
 const CORE = [
   './',
