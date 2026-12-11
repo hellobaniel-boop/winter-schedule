@@ -3180,8 +3180,17 @@ function buildWeekCanvas(scale) {
       } else {
         var bx2 = x + 6, by2 = cy + 2.4;
         roundRect(ctx, bx2, by2, 7.4, 7.4, 2);
-        if (it.t.d) { ctx.fillStyle = '#E4826A'; ctx.fill(); }
-        else { ctx.strokeStyle = 'rgba(203,106,82,.5)'; ctx.lineWidth = 1; ctx.stroke(); }
+        if (it.t.d) {
+          ctx.fillStyle = '#E4826A'; ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.05; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(bx2 + 1.7, by2 + 3.9);
+          ctx.lineTo(bx2 + 3.1, by2 + 5.4);
+          ctx.lineTo(bx2 + 5.9, by2 + 2.1);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = 'rgba(203,106,82,.5)'; ctx.lineWidth = 1; ctx.stroke();
+        }
         ctx.textAlign = 'left';
         if (it.t.d) { ctx.fillStyle = '#BCA995'; } else { ctx.fillStyle = '#6E5D4E'; }
         setCtxFont(ctx, 700, 8.4);
